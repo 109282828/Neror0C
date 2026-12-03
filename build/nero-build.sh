@@ -3,7 +3,6 @@
 echo "=== СБОРКА NEROOS ==="
 pacman -Syu --noconfirm
 
-# 1. Установка пакетов для базы, интерфейса и приложений
 pacman -S --noconfirm base base-devel linux linux-zen linux-firmware \
     hyprland waybar hyprpaper kitty dolphin wofi \
     networkmanager pipewire pipewire-pulse \
@@ -14,10 +13,8 @@ pacman -S --noconfirm base base-devel linux linux-zen linux-firmware \
     xorg-xhost mold clang lld thermald xray curl jq tor \
     alsa-utils espeak yt-dlp mpv lm_sensors
 
-# 2. Установка Python-библиотек для всех приложений и ассистента
 pip install --break-system-packages PyQt6 PyQt6-WebEngine telethon requests SpeechRecognition pyaudio pyttsx3
 
-# 3. Создание папок системы
 mkdir -p /usr/share/neroos/wallpapers /usr/share/neroos/icons /usr/share/neroos/apps /etc/neroos
 mkdir -p /usr/share/neroos/apps/nerok
 mkdir -p /usr/share/neroos/apps/nerobr
@@ -25,7 +22,6 @@ mkdir -p /usr/share/neroos/apps/nerortg
 mkdir -p /usr/share/neroos/apps/neroyt
 mkdir -p /usr/share/neroos/apps/nerostore
 
-# 4. Копирование файлов
 cp -r ./desktop/wallpapers/* /usr/share/neroos/wallpapers/ || true
 cp -r ./desktop/icons/* /usr/share/neroos/icons/ || true
 cp -r ./desktop/hyprland/* /etc/neroos/ || true
@@ -37,7 +33,6 @@ cp -r ./apps/nerortg /usr/share/neroos/apps/
 cp -r ./apps/neroyt /usr/share/neroos/apps/
 cp -r ./apps/nerostore /usr/share/neroos/apps/
 
-# 5. Автозапуск (Снег, ТГ, Браузер, ИИ)
 cat <<EOF > /etc/neroos/autostart.sh
 #!/bin/bash
 pcmanfm-qt --desktop &
@@ -47,29 +42,44 @@ python /usr/share/neroos/apps/nerobr/main.py &
 EOF
 chmod +x /etc/neroos/autostart.sh
 
-# 6. Копирование скриптов
 cp ./scripts/nero-boot.sh /usr/local/bin/nero-boot
 cp ./scripts/nero-panic.sh /usr/local/bin/nero-panic
 cp ./scripts/nero-agro.sh /usr/local/bin/nero-agro
+cp ./scripts/nero-clean.sh /usr/local/bin/nero-clean
+cp ./scripts/nero-dualpass.sh /usr/local/bin/nero-dualpass
 
 chmod +x /usr/local/bin/nero-boot
 chmod +x /usr/local/bin/nero-panic
 chmod +x /usr/local/bin/nero-agro
+chmod +x /usr/local/bin/nero-clean
+chmod +x /usr/local/bin/nero-dualpass
 
-# 7. Активация Агро-Буста (Разгон и вентиляторы)
+cat <<EOF > /etc/systemd/system/nero-clean.service
+[Unit]
+Description=NeroOS Log Cleaner
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/nero-clean
+
+[Install]
+WantedBy=shutdown.target reboot.target halt.target
+EOF
+
+systemctl enable nero-clean.service
+
 /usr/local/bin/nero-agro
 
-# 8. Разрешение на установку без пароля
 echo "%wheel ALL=(ALL) NOPASSWD: /usr/bin/pacman, /usr/bin/flatpak" >> /etc/sudoers
 
-# 9. Настройка ZRAM (Сжатие ОЗУ)
 cat <<EOF > /etc/systemd/zram-generator.conf
 [zram0]
 zram-size = ram * 2
 compression-algorithm = zstd
 EOF
 
-# 10. Настройка ядра
 cat <<EOF > /etc/sysctl.d/99-nero-performance.conf
 vm.swappiness = 1
 vm.vfs_cache_pressure = 10
