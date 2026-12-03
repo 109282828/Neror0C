@@ -108,9 +108,10 @@ jobs:
         run: |
           mkarchiso -v -w /tmp/work -o /tmp/out /tmp/nero-profile
 
-      - name: Upload ISO
-        uses: actions/upload-artifact@v4
+      - name: Create Release and Upload ISO
+        uses: softprops/action-gh-release@v2
         with:
-          name: NeroOS-Installer
-          path: /tmp/out/*.iso
-          retention-days: 7
+          tag_name: v1.0.${{ github.run_number }}
+          name: NeroOS Release ${{ github.run_number }}
+          files: /tmp/out/*.iso
+          token: ${{ secrets.GITHUB_TOKEN }}
