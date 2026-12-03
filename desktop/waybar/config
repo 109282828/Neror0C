@@ -1,0 +1,18 @@
+// /desktop/waybar/config
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 50,
+    "modules-left": ["custom/apps", "hyprland/workspaces"],
+    "modules-center": ["custom/cat"],
+    "modules-right": ["cpu", "memory", "network", "battery", "clock"],
+
+    "custom/cat": {
+        "format": "🐈‍⬛",
+        "tooltip": false,
+        "on-click": "wofi --show drun"
+    },
+    "cpu": { "format": "CPU {usage}%" },
+    "memory": { "format": "RAM {percentage}%" },
+    "clock": { "format": "{:%H:%M | %d %b}" }
+}
