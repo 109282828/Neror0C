@@ -1,0 +1,117 @@
+# /.github/workflows/build.yml
+name: NeroOS Builder
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Build Tools
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm archiso git base-devel python nodejs npm squashfs-tools libisoburn dosfstools mtools
+
+      - name: Prepare Archiso Profile
+        run: |
+          cp -r /usr/share/archiso/configs/releng/ /tmp/nero-profile
+          
+          cat <<EOF > /tmp/nero-profile/packages.x86_64
+          base
+          linux
+          linux-firmware
+          syslinux
+          memtest86+
+          memtest86+-efi
+          edk2-shell
+          hyprland
+          waybar
+          hyprpaper
+          kitty
+          dolphin
+          wofi
+          networkmanager
+          pipewire
+          pipewire-pulse
+          git
+          python
+          python-pip
+          nodejs
+          npm
+          qt6-base
+          qt6-webengine
+          qt6-declarative
+          ttf-nerd-fonts-symbols
+          ttf-jetbrains-mono-nerd
+          zram-generator
+          btrfs-progs
+          openssl
+          cryptsetup
+          pcmanfm-qt
+          wayland-protocols
+          macchanger
+          ufw
+          xorg-xhost
+          mold
+          clang
+          lld
+          thermald
+          xray
+          curl
+          jq
+          tor
+          alsa-utils
+          espeak
+          yt-dlp
+          mpv
+          lm_sensors
+          EOF
+
+      - name: Customize ISO (Add NeroOS files)
+        run: |
+          mkdir -p /tmp/nero-profile/airootfs/usr/share/neroos/wallpapers
+          mkdir -p /tmp/nero-profile/airootfs/usr/share/neroos/icons
+          mkdir -p /tmp/nero-profile/airootfs/usr/share/neroos/apps
+          mkdir -p /tmp/nero-profile/airootfs/etc/neroos
+          mkdir -p /tmp/nero-profile/airootfs/usr/local/bin
+          
+          cp -r ./desktop/wallpapers/* /tmp/nero-profile/airootfs/usr/share/neroos/wallpapers/ || true
+          cp -r ./desktop/icons/* /tmp/nero-profile/airootfs/usr/share/neroos/icons/ || true
+          cp -r ./desktop/hyprland/* /tmp/nero-profile/airootfs/etc/neroos/ || true
+          cp -r ./desktop/waybar/* /tmp/nero-profile/airootfs/etc/neroos/ || true
+          
+          cp -r ./apps/nerok /tmp/nero-profile/airootfs/usr/share/neroos/apps/ || true
+          cp -r ./apps/nerobr /tmp/nero-profile/airootfs/usr/share/neroos/apps/ || true
+          cp -r ./apps/nerortg /tmp/nero-profile/airootfs/usr/share/neroos/apps/ || true
+          cp -r ./apps/neroyt /tmp/nero-profile/airootfs/usr/share/neroos/apps/ || true
+          cp -r ./apps/nerostore /tmp/nero-profile/airootfs/usr/share/neroos/apps/ || true
+          
+          cp ./scripts/nero-panic.sh /tmp/nero-profile/airootfs/usr/local/bin/nero-panic || true
+          cp ./scripts/nero-anon.sh /tmp/nero-profile/airootfs/usr/local/bin/nero-anon || true
+          cp ./scripts/nero-agro.sh /tmp/nero-profile/airootfs/usr/local/bin/nero-agro || true
+          cp ./scripts/nero-clean.sh /tmp/nero-profile/airootfs/usr/local/bin/nero-clean || true
+          cp ./scripts/nero-dualpass.sh /tmp/nero-profile/airootfs/usr/local/bin/nero-dualpass || true
+          cp ./scripts/nero-boot.sh /tmp/nero-profile/airootfs/usr/local/bin/nero-boot || true
+          
+          chmod +x /tmp/nero-profile/airootfs/usr/local/bin/* || true
+
+      - name: Build ISO
+        run: |
+          mkarchiso -v -w /tmp/work -o /tmp/out /tmp/nero-profile
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeroOS-Installer
+          path: /tmp/out/*.iso
+          retention-days: 7
