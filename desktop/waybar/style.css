@@ -1,0 +1,18 @@
+/* /desktop/waybar/style.css */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+}
+window#waybar {
+    background: rgba(10, 5, 20, 0.85);
+    border-top: 2px solid #8a2be2;
+    color: #ffffff;
+}
+#custom-cat { font-size: 24px; color: #b06cff; padding: 0 20px; }
+#cpu, #memory, #network, #battery, #clock {
+    padding: 0 15px;
+    color: #b06cff;
+    background: rgba(20, 10, 36, 0.8);
+    border-radius: 10px;
+    margin: 5px;
+}
