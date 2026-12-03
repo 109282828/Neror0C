@@ -1,0 +1,11 @@
+[Unit]
+Description=NeroOS Log Cleaner
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/nero-clean
+
+[Install]
+WantedBy=shutdown.target reboot.target halt.target
