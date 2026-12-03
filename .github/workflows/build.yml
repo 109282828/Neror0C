@@ -66,12 +66,11 @@ jobs:
           clang
           lld
           thermald
-          xray
           curl
           jq
           tor
           alsa-utils
-          espeak
+          espeak-ng
           yt-dlp
           mpv
           lm_sensors
