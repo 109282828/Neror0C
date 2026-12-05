@@ -1,18 +1,47 @@
-/* /desktop/waybar/style.css */
 * {
-    font-family: "JetBrainsMono Nerd Font";
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
     font-size: 14px;
+    min-height: 0;
 }
 window#waybar {
-    background: rgba(10, 5, 20, 0.85);
-    border-top: 2px solid #8a2be2;
-    color: #ffffff;
+    background-color: rgba(20, 20, 30, 0.85);
+    color: #cdd6f4;
+    border-bottom: 2px solid #89b4fa;
 }
-#custom-cat { font-size: 24px; color: #b06cff; padding: 0 20px; }
-#cpu, #memory, #network, #battery, #clock {
+#workspaces button {
+    padding: 0 10px;
+    color: #cdd6f4;
+}
+#workspaces button.active {
+    color: #89b4fa;
+}
+#custom-cat {
+    font-size: 24px;
+    padding: 0 10px;
+    color: #000000;
+}
+#custom-graphs, #custom-clock, #battery {
     padding: 0 15px;
-    color: #b06cff;
-    background: rgba(20, 10, 36, 0.8);
-    border-radius: 10px;
-    margin: 5px;
+    margin: 4px 2px;
+    background-color: rgba(30, 30, 46, 0.8);
+    border-radius: 8px;
+}
+#battery.charging, #battery.plugged {
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+    font-weight: bold;
+}
+#battery.warning {
+    color: #f9e2af;
+}
+#battery.critical {
+    color: #f38ba8;
+}
+#custom-graphs {
+    color: #a6e3a1;
+}
+#custom-clock {
+    color: #f5e0dc;
 }
