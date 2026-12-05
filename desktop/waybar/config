@@ -4,12 +4,12 @@
     "height": 35,
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["custom/cat"],
-    "modules-right": ["wlr/taskbar", "custom/graphs", "custom/clock", "battery"],
+    "modules-right": ["wlr/taskbar", "network", "custom/graphs", "custom/clock", "battery"],
 
     "custom/cat": {
         "format": "<img src='/usr/share/neroos/icons/cat.png'/>",
         "size": 24,
-        "on-click": "wofi --show drun"
+        "on-click": "bash /home/sam/.config/wofi/power_menu.sh"
     },
     "wlr/taskbar": {
         "format": "{icon}",
@@ -18,6 +18,14 @@
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-middle": "close"
+    },
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  {ifname}",
+        "format-disconnected": "󰤮  Offline",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click": "nm-connection-editor",
+        "on-click-right": "nmcli radio wifi off"
     },
     "custom/graphs": {
         "format": "CPU: {} | RAM: {}",
