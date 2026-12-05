@@ -18,9 +18,7 @@ window#waybar {
     color: #89b4fa;
 }
 #custom-cat {
-    font-size: 24px;
     padding: 0 10px;
-    color: #000000;
 }
 #custom-graphs, #custom-clock, #battery {
     padding: 0 15px;
@@ -44,4 +42,7 @@ window#waybar {
 }
 #custom-clock {
     color: #f5e0dc;
+}
+#taskbar button {
+    padding: 0 5px;
 }
