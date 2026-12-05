@@ -20,7 +20,7 @@ window#waybar {
 #custom-cat {
     padding: 0 10px;
 }
-#custom-graphs, #custom-clock, #battery {
+#custom-graphs, #custom-clock, #battery, #network {
     padding: 0 15px;
     margin: 4px 2px;
     background-color: rgba(30, 30, 46, 0.8);
@@ -42,6 +42,9 @@ window#waybar {
 }
 #custom-clock {
     color: #f5e0dc;
+}
+#network {
+    color: #89b4fa;
 }
 #taskbar button {
     padding: 0 5px;
