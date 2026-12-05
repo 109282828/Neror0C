@@ -4,12 +4,20 @@
     "height": 35,
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["custom/cat"],
-    "modules-right": ["custom/graphs", "custom/clock", "battery"],
+    "modules-right": ["wlr/taskbar", "custom/graphs", "custom/clock", "battery"],
 
     "custom/cat": {
-        "format": "🐈‍⬛",
-        "tooltip": false,
+        "format": "<img src='/usr/share/neroos/icons/cat.png'/>",
+        "size": 24,
         "on-click": "wofi --show drun"
+    },
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 20,
+        "icon-theme": "Papirus",
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close"
     },
     "custom/graphs": {
         "format": "CPU: {} | RAM: {}",
