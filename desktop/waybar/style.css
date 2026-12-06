@@ -7,28 +7,37 @@
 }
 
 window#waybar {
-    background-color: transparent; /* Убираем затемнение */
+    background-color: transparent;
     color: #ffffff;
 }
 
-#custom-cat {
+#custom-menu {
     padding: 0 10px;
-    font-size: 28px;
+    font-size: 20px;
     color: #ffffff;
+    text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff; /* Белый неон */
+}
+
+#custom-menu:hover {
+    color: #000000;
+    background-color: #ffffff;
+    text-shadow: none;
+    border-radius: 5px;
 }
 
 #custom-clock, #battery, #network {
     padding: 0 10px;
     margin: 2px 5px;
-    background-color: rgba(30, 30, 30, 0.7); /* Легкий фон только под текстом */
+    background-color: rgba(30, 30, 30, 0.7);
     border-radius: 8px;
     color: #ffffff;
 }
 
 #battery.charging, #battery.plugged {
     color: #ffffff;
-    text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff; /* Белый неон при зарядке */
+    text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff;
     font-weight: bold;
+    border: 1px solid #ffffff;
 }
 
 #battery.warning { color: #aaaaaa; }
