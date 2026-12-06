@@ -1,0 +1,17 @@
+/* Стили для кнопок в hyprbars */
+.hyprbars-button {
+    color: #ffffff;
+    background-color: #000000;
+    border: 1px solid #ffffff;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+.hyprbars-button:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.hyprbars-title {
+    color: #ffffff;
+    text-shadow: 0 0 5px #ffffff;
+}
