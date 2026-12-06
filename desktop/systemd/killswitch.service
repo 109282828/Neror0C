@@ -1,0 +1,12 @@
+[Unit]
+Description=Kill Switch for Anonymity
+After=network.target
+
+[Service]
+Type=simple
+User=sam
+ExecStart=/home/sam/.config/scripts/killswitch.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
