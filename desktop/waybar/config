@@ -4,12 +4,12 @@
     "height": 35,
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["custom/cat"],
-    "modules-right": ["wlr/taskbar", "network", "custom/graphs", "custom/clock", "battery"],
+    "modules-right": ["wlr/taskbar", "network", "custom/clock", "battery"],
 
     "custom/cat": {
-        "format": "<img src='/usr/share/neroos/icons/cat.png'/>",
-        "size": 24,
-        "on-click": "bash /home/sam/.config/wofi/power_menu.sh"
+        "format": "CAT",
+        "tooltip": false,
+        "on-click": "bash /home/sam/.config/scripts/power_menu.sh"
     },
     "wlr/taskbar": {
         "format": "{icon}",
@@ -26,11 +26,6 @@
         "tooltip-format": "{ifname} via {gwaddr}",
         "on-click": "nm-connection-editor",
         "on-click-right": "nmcli radio wifi off"
-    },
-    "custom/graphs": {
-        "format": "CPU: {} | RAM: {}",
-        "exec": "top -bn1 | grep 'Cpu(s)' | sed 's/.*, *\\([0-9.]*\\)%* id.*/\\1/' | awk '{print 100 - $1\"%\"}' ; free -m | awk 'NR==2{printf \"%.2f%%\", $3*100/$2 }'",
-        "interval": 2
     },
     "custom/clock": {
         "format": " {}",
