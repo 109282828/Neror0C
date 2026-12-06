@@ -1,0 +1,11 @@
+[Unit]
+Description=NeroOS Agro Boost
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/sam/.config/scripts/agro.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
