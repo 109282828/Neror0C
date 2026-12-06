@@ -3,11 +3,11 @@
     "position": "bottom",
     "height": 40,
     "modules-left": [],
-    "modules-center": ["custom/cat"],
+    "modules-center": ["custom/menu"],
     "modules-right": ["network", "custom/clock", "battery"],
 
-    "custom/cat": {
-        "format": "CAT",
+    "custom/menu": {
+        "format": "",
         "tooltip": false,
         "on-click": "bash /home/sam/.config/scripts/start_menu.sh"
     },
