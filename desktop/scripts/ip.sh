@@ -1,0 +1,2 @@
+#!/bin/bash
+curl -s --socks5 127.0.0.1:1081 https://ifconfig.me || echo "Offline"
