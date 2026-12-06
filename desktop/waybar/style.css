@@ -6,45 +6,20 @@
     min-height: 0;
 }
 window#waybar {
-    background-color: rgba(20, 20, 30, 0.85);
-    color: #cdd6f4;
-    border-bottom: 2px solid #89b4fa;
-}
-#workspaces button {
-    padding: 0 10px;
+    background-color: transparent;
     color: #cdd6f4;
 }
-#workspaces button.active {
-    color: #89b4fa;
-}
-#custom-cat {
-    padding: 0 10px;
-    font-weight: bold;
-    color: #f38ba8;
-}
-#custom-clock, #battery, #network {
+#workspaces button { padding: 0 10px; color: #cdd6f4; }
+#workspaces button.active { color: #89b4fa; }
+#custom-cat { font-size: 32px; padding: 0 10px; color: #ffffff; }
+#custom-status, #custom-clock, #battery {
     padding: 0 15px;
     margin: 4px 2px;
-    background-color: rgba(30, 30, 46, 0.8);
+    background-color: rgba(10, 10, 15, 0.8);
+    border: 1px solid #ff00ff;
     border-radius: 8px;
 }
 #battery.charging, #battery.plugged {
     color: #ff00ff;
-    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
-    font-weight: bold;
-}
-#battery.warning {
-    color: #f9e2af;
-}
-#battery.critical {
-    color: #f38ba8;
-}
-#custom-clock {
-    color: #f5e0dc;
-}
-#network {
-    color: #89b4fa;
-}
-#taskbar button {
-    padding: 0 5px;
+    text-shadow: 0 0 10px #ff00ff;
 }
