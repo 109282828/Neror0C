@@ -1,11 +1,9 @@
-;; Скрипты получения данных
-(defpoll cpu_percent :interval "2s" :command "top -bn1 | grep 'Cpu(s)' | sed 's/.*, *\\([0-9.]*\\)%* id.*/\\1/' | awk '{print 100 - $1}'")
-(defpoll ram_percent :interval "2s" :command "free | grep Mem | awk '{print $3/$2 * 100.0}'")
-(defpoll tor_status :interval "10s" :command "systemctl is-active tor")
-(defpoll xray_status :interval "10s" :command "pgrep -x xray > /dev/null && echo 'active' || echo 'inactive'")
-(defpoll current_ip :interval "30s" :command "curl -s --socks5 127.0.0.1:1081 https://ifconfig.me || echo 'Offline'")
+(defpoll cpu_percent :interval "2s" :command "bash /home/sam/.config/scripts/cpu.sh")
+(defpoll ram_percent :interval "2s" :command "bash /home/sam/.config/scripts/ram.sh")
+(defpoll tor_status :interval "10s" :command "bash /home/sam/.config/scripts/tor.sh")
+(defpoll xray_status :interval "10s" :command "bash /home/sam/.config/scripts/xray.sh")
+(defpoll current_ip :interval "30s" :command "bash /home/sam/.config/scripts/ip.sh")
 
-;; Окно 1: Графики CPU и RAM
 (defwidget sysinfo-graph []
   (box :class "sysinfo-box" :orientation "v" :space-evenly false
     (label :class "title" :text "SYSTEM MONITOR")
@@ -18,7 +16,6 @@
   )
 )
 
-;; Окно 2: Статус Tor/Xray, IP, таймер
 (defwidget anon-status []
   (box :class "anon-box" :orientation "v" :space-evenly false
     (label :class "title" :text "ANONYMITY STATUS")
@@ -29,17 +26,5 @@
   )
 )
 
-;; Окна (где они будут на экране)
-(defwindow sysinfo-window []
-  :monitor 0
-  :geometry (geometry :x "70%" :y "5%" :width "25%" :height "20%")
-  :stacking "bottom"
-  :widget sysinfo-graph
-)
-
-(defwindow anon-window []
-  :monitor 0
-  :geometry (geometry :x "70%" :y "27%" :width "25%" :height "20%")
-  :stacking "bottom"
-  :widget anon-status
-)
+(defwindow sysinfo-window [] :monitor 0 :geometry (geometry :x "70%" :y "5%" :width "25%" :height "20%") :stacking "bottom" :widget sysinfo-graph)
+(defwindow anon-window [] :monitor 0 :geometry (geometry :x "70%" :y "27%" :width "25%" :height "20%") :stacking "bottom" :widget anon-status)
