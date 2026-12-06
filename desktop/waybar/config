@@ -1,31 +1,20 @@
 {
     "layer": "top",
-    "position": "top",
+    "position": "bottom",
     "height": 35,
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["custom/cat"],
-    "modules-right": ["wlr/taskbar", "network", "custom/clock", "battery"],
+    "modules-right": ["custom/status", "custom/clock", "battery"],
 
     "custom/cat": {
         "format": "🐈‍⬛",
         "tooltip": false,
-        "on-click": "bash /home/sam/.config/scripts/power_menu.sh"
+        "on-click": "bash /home/sam/.config/scripts/start_menu.sh"
     },
-    "wlr/taskbar": {
-        "format": "{icon}",
-        "icon-size": 20,
-        "icon-theme": "Papirus",
-        "tooltip-format": "{title}",
-        "on-click": "activate",
-        "on-click-middle": "close"
-    },
-    "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": "󰈀  {ifname}",
-        "format-disconnected": "󰤮  Offline",
-        "tooltip-format": "{ifname} via {gwaddr}",
-        "on-click": "nm-connection-editor",
-        "on-click-right": "nmcli radio wifi off"
+    "custom/status": {
+        "format": "{}",
+        "exec": "bash /home/sam/.config/scripts/status.sh",
+        "interval": 10
     },
     "custom/clock": {
         "format": " {}",
@@ -33,10 +22,7 @@
         "interval": 60
     },
     "battery": {
-        "states": {
-            "warning": 30,
-            "critical": 15
-        },
+        "states": { "warning": 30, "critical": 15 },
         "format": "{icon} {capacity}%",
         "format-charging": "{icon} {capacity}%",
         "format-plugged": "{icon} {capacity}%",
