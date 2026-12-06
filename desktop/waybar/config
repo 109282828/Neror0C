@@ -1,20 +1,23 @@
 {
     "layer": "top",
     "position": "bottom",
-    "height": 35,
-    "modules-left": ["hyprland/workspaces"],
+    "height": 40,
+    "modules-left": [],
     "modules-center": ["custom/cat"],
-    "modules-right": ["custom/status", "custom/clock", "battery"],
+    "modules-right": ["network", "custom/clock", "battery"],
 
     "custom/cat": {
-        "format": "🐈‍⬛",
+        "format": "CAT",
         "tooltip": false,
         "on-click": "bash /home/sam/.config/scripts/start_menu.sh"
     },
-    "custom/status": {
-        "format": "{}",
-        "exec": "bash /home/sam/.config/scripts/status.sh",
-        "interval": 10
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  {ifname}",
+        "format-disconnected": "󰤮  Offline",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click": "nm-connection-editor",
+        "on-click-right": "nmcli radio wifi off"
     },
     "custom/clock": {
         "format": " {}",
