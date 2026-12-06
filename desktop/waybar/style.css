@@ -5,21 +5,53 @@
     font-size: 14px;
     min-height: 0;
 }
+
 window#waybar {
-    background-color: transparent;
-    color: #cdd6f4;
+    background-color: rgba(10, 10, 15, 0.85);
+    color: #ffffff;
+    border-top: 2px solid #ffffff;
 }
-#workspaces button { padding: 0 10px; color: #cdd6f4; }
-#workspaces button.active { color: #89b4fa; }
-#custom-cat { font-size: 32px; padding: 0 10px; color: #ffffff; }
-#custom-status, #custom-clock, #battery {
+
+#workspaces button {
+    padding: 0 10px;
+    color: #888888;
+}
+#workspaces button.active {
+    color: #ffffff;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+#custom-cat {
+    padding: 0 10px;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+#custom-clock, #battery, #network {
     padding: 0 15px;
-    margin: 4px 2px;
-    background-color: rgba(10, 10, 15, 0.8);
-    border: 1px solid #ff00ff;
+    margin: 4px 5px;
+    background-color: rgba(30, 30, 30, 0.8);
     border-radius: 8px;
+    border: 1px solid #444444;
+    color: #ffffff;
 }
+
+/* Когда ноут на зарядке — белый неон */
 #battery.charging, #battery.plugged {
-    color: #ff00ff;
-    text-shadow: 0 0 10px #ff00ff;
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff;
+    font-weight: bold;
+    border: 1px solid #ffffff;
+}
+
+#battery.warning {
+    color: #aaaaaa;
+}
+
+#battery.critical {
+    color: #555555;
+}
+
+#network {
+    color: #ffffff;
 }
